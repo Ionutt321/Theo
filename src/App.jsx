@@ -47,22 +47,16 @@ const BRAND_CONFIG = {
 
 /**
  * ============================================================================
- * 2. FUNDALURI TEMATICE PE SECȚIUNI (Poți înlocui link-urile cu '/images/...' )
+ * 2. FUNDALURI TEMATICE PE SECȚIUNI (Cu noua imagine modernă de șantier)
  * ============================================================================
  */
 const SECTION_BACKGROUNDS = {
-  constructHero:
-    'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1800&q=80',
-  constructCatalog:
-    'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1800&q=80',
-  constructSteps:
-    'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80',
-  piesaHero:
-    'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1800&q=80',
-  piesaCategories:
-    'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1800&q=80',
-  piesaWhy:
-    'https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=1800&q=80'
+  constructHero: 'my_file_5264b0_v2.jpg', // Noua fotografie spectaculoasă de șantier cu macara și clădiri moderne
+  constructCatalog: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1800&q=80',
+  constructSteps: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=80',
+  piesaHero: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1800&q=80',
+  piesaCategories: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1800&q=80',
+  piesaWhy: 'https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=1800&q=80'
 };
 
 /**
@@ -307,12 +301,12 @@ const TheoPiesaLogo = ({ size = 'md', showSubtitle = false }) => {
  * 5. HELPER FUNDAL FOTOGRAFIC ESTOMPAT / BLURAT PENTRU SECȚIUNI
  * ============================================================================
  */
-const SectionBg = ({ src, opacity = 'opacity-[0.14]', blur = 'blur-[2px]', overlay = 'bg-white/75' }) => (
+const SectionBg = ({ src, opacity = 'opacity-[0.24]', blur = 'blur-[3px]', overlay = 'bg-white/70' }) => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
     <img
       src={src}
       alt=""
-      className={`w-full h-full object-cover scale-105 grayscale ${blur} ${opacity}`}
+      className={`w-full h-full object-cover scale-105 ${blur} ${opacity}`}
     />
     <div className={`absolute inset-0 ${overlay}`} />
   </div>
@@ -641,13 +635,13 @@ const ConstructSite = ({ onSwitchSite }) => {
       </header>
 
       <main className="flex-1">
-        {/* HERO SECTION cu fundal șantier blurat */}
+        {/* HERO SECTION cu fundal șantier blurat (fotografia spectaculoasă nouă) */}
         <section className="relative border-b border-[#E5E7EB] overflow-hidden">
           <SectionBg
             src={SECTION_BACKGROUNDS.constructHero}
-            opacity="opacity-[0.18]"
-            blur="blur-[2px]"
-            overlay="bg-gradient-to-r from-white/95 via-white/85 to-white/70"
+            opacity="opacity-[0.25]"
+            blur="blur-[3px]"
+            overlay="bg-gradient-to-r from-white/94 via-white/84 to-white/68"
           />
 
           <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
