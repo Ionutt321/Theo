@@ -6,6 +6,7 @@ import {
   MessageSquare,
   Check,
   Wrench,
+  Building2,
   X,
   Plus,
   Info,
@@ -187,7 +188,7 @@ const TheoPiesaLogo = ({ size = 'md', darkBg = true, showSubtitle = false }) => 
 
 /**
  * ============================================================================
- * CATALOG STANDARD THEOCONSTRUCT (13 PRODUSE, FĂRĂ OPȚIUNI DE SACI / GREUTĂȚI)
+ * CATALOG STANDARD THEOCONSTRUCT (FĂRĂ OPȚIUNI DE SACI / GREUTĂȚI / GROSIMI)
  * ============================================================================
  */
 const CONSTRUCT_PRODUCTS = [
@@ -195,7 +196,7 @@ const CONSTRUCT_PRODUCTS = [
     id: 'eps-50-200',
     code: 'TC-EPS',
     category: 'Izolații Termice',
-    name: 'Polistiren Expandat EPS (EPS 50 – EPS 200)',
+    name: 'Polistiren Expandat EPS 50–200',
     shortDesc:
       'Plăci termoizolante ignifugate pentru interior, fațade, terase și pardoseli cu trafic ușor, mediu sau greu.',
     diagramType: 'eps'
@@ -204,7 +205,7 @@ const CONSTRUCT_PRODUCTS = [
     id: 'xps-gofrat',
     code: 'TC-XPS',
     category: 'Izolații Termice',
-    name: 'Polistiren Extrudat XPS Gofrat',
+    name: 'Polistiren Extrudat XPS',
     shortDesc:
       'Plăci din polistiren extrudat cu suprafață rugoasă (gofrată) pentru aderență ridicată la socluri, fundații și punți termice.',
     diagramType: 'xps'
@@ -213,7 +214,7 @@ const CONSTRUCT_PRODUCTS = [
     id: 'vata-bazaltica',
     code: 'TC-MW',
     category: 'Izolații Termice',
-    name: 'Vată Minerală Bazaltică Fațadă',
+    name: 'Vată Minerală Bazaltică',
     shortDesc:
       'Plăci rigide din fibre de rocă bazaltică (EN 13162), incombustibile, cu izolare termică și fonică superioară.',
     diagramType: 'wool'
@@ -222,7 +223,7 @@ const CONSTRUCT_PRODUCTS = [
     id: 'vt-070',
     code: 'VT 070',
     category: 'Adezivi',
-    name: 'Adeziv Lipire / Șpăcluire Polistiren VT 070',
+    name: 'Adeziv Polistiren Expandat VT 070',
     shortDesc:
       'Mortar adeziv pe bază de ciment pentru lipirea și șpăcluirea plăcilor de polistiren expandat la interior și exterior.',
     diagramType: 'adhesive'
@@ -246,21 +247,39 @@ const CONSTRUCT_PRODUCTS = [
     diagramType: 'adhesive'
   },
   {
-    id: 'vt-100-110',
-    code: 'VT 100 / VT 110',
+    id: 'vt-100',
+    code: 'VT 100',
     category: 'Adezivi',
-    name: 'Adeziv cu Fibre Armare Termoizolații VT 100 / VT 110',
+    name: 'Adeziv cu Fibre Armare Termoizolații VT 100',
     shortDesc:
-      'Adeziv gri (VT 100) sau alb (VT 110) armat cu microfibre pentru rezistență sporită la fisurare în termosisteme.',
+      'Adeziv gri armat cu microfibre pentru lipirea și șpăcluirea plăcilor de polistiren cu rezistență sporită la fisurare.',
     diagramType: 'adhesive'
   },
   {
-    id: 'vt-122-124',
-    code: 'VT 122 / VT 124',
+    id: 'vt-110',
+    code: 'VT 110',
     category: 'Adezivi',
-    name: 'Adeziv Gresie & Faianță VT 122 / VT 124',
+    name: 'Adeziv Alb cu Fibre Armare VT 110',
     shortDesc:
-      'Adeziv pentru placări ceramice la interior (VT 122) și variantă flexibilă pentru interior și exterior (VT 124), conform SR EN 12004.',
+      'Adeziv pe bază de ciment alb armat cu fibre pentru lipire și șpăcluire în sisteme de termoizolații.',
+    diagramType: 'adhesive'
+  },
+  {
+    id: 'vt-122',
+    code: 'VT 122',
+    category: 'Adezivi',
+    name: 'Adeziv Gresie & Faianță Interior VT 122',
+    shortDesc:
+      'Adeziv pe bază de ciment pentru lucrări de faianțare și placări de gresie la interior, conform SR EN 12004.',
+    diagramType: 'tile'
+  },
+  {
+    id: 'vt-124',
+    code: 'VT 124',
+    category: 'Adezivi',
+    name: 'Adeziv Gresie & Faianță Exterior Flexibil VT 124',
+    shortDesc:
+      'Adeziv flexibil pentru placări ceramice la interior și exterior, rezistent la variații de temperatură (SR EN 12004).',
     diagramType: 'tile'
   },
   {
@@ -282,12 +301,21 @@ const CONSTRUCT_PRODUCTS = [
     diagramType: 'mortar'
   },
   {
-    id: 'vt-155-160',
-    code: 'VT 155 / VT 160',
+    id: 'vt-155',
+    code: 'VT 155',
     category: 'Mortare & Șape',
-    name: 'Mortar Zidărie BCA VT 155 & Cărămidă VT 160',
+    name: 'Mortar Zidărie BCA / BCU VT 155',
     shortDesc:
-      'Mortare uscate pentru zidirea blocurilor BCA/BCU (VT 155) și a blocurilor ceramice sau de beton (VT 160), conform SR EN 998-2.',
+      'Mortar uscat dedicat zidirii blocurilor de BCA, BCU și YTONG, conform standardului SR EN 998-2.',
+    diagramType: 'masonry'
+  },
+  {
+    id: 'vt-160',
+    code: 'VT 160',
+    category: 'Mortare & Șape',
+    name: 'Mortar Zidărie Cărămidă / Bloc Ceramic VT 160',
+    shortDesc:
+      'Mortar uscat pentru zidirea blocurilor ceramice, cărămizii și blocurilor de beton, conform SR EN 998-2.',
     diagramType: 'masonry'
   },
   {
@@ -300,12 +328,21 @@ const CONSTRUCT_PRODUCTS = [
     diagramType: 'mortar'
   },
   {
-    id: 'accesorii-termosistem',
+    id: 'plasa-fibra-160',
+    code: 'TC-PLASA',
+    category: 'Accesorii',
+    name: 'Plasă Fibră de Sticlă 160g',
+    shortDesc:
+      'Plasă de armare alcalino-rezistentă din fibră de sticlă pentru stratul de protecție mecanică al termosistemului.',
+    diagramType: 'accessories'
+  },
+  {
+    id: 'dibluri-profil-colt',
     code: 'TC-ACC',
     category: 'Accesorii',
-    name: 'Accesorii Termosisteme (Plasă Fibră Sticlă, Dibluri, Profil Colț)',
+    name: 'Dibluri & Profil Colț cu Plasă',
     shortDesc:
-      'Set complet de componente pentru fixare și armare: plasă fibră de sticlă, dibluri pentru termosisteme și profile de colț din aluminiu cu plasă.',
+      'Dibluri din material plastic pentru fixarea mecanică a termosistemului și profile de colț din aluminiu cu plasă.',
     diagramType: 'accessories'
   }
 ];
@@ -680,7 +717,7 @@ const ConstructQuoteDrawer = ({
  * SITE INDEPENDENT 1: THEOCONSTRUCT (`/` și `/construct`)
  * ============================================================================
  */
-const ConstructSite = () => {
+const ConstructSite = ({ onNavigate }) => {
   const [activeCategory, setActiveCategory] = useState('Toate');
   const [quoteDrawerOpen, setQuoteDrawerOpen] = useState(false);
   const [quoteItems, setQuoteItems] = useState([]);
@@ -722,6 +759,16 @@ const ConstructSite = () => {
           </a>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigate('piesa')}
+              className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2.5 text-xs font-chakra font-bold uppercase tracking-wider border border-[#E5E7EB] bg-[#F8F9FA] text-[#181A1F] hover:border-[#181A1F]"
+              title="Mergi la TheoPiesa"
+            >
+              <Wrench className="w-3.5 h-3.5 text-[#FF5A00]" />
+              <span>TheoPiesa →</span>
+            </button>
+
             <button
               type="button"
               onClick={() => setQuoteDrawerOpen(true)}
@@ -1019,7 +1066,7 @@ const ConstructSite = () => {
  * SITE INDEPENDENT 2: THEOPIESA (`/piesa`)
  * ============================================================================
  */
-const PiesaSite = () => {
+const PiesaSite = ({ onNavigate }) => {
   const [vin, setVin] = useState('');
   const [vinWarning, setVinWarning] = useState('');
   const [noVinHandy, setNoVinHandy] = useState(false);
@@ -1128,6 +1175,16 @@ const PiesaSite = () => {
           </a>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigate('construct')}
+              className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2.5 text-xs font-chakra font-bold uppercase tracking-wider border border-[#2E323B] bg-[#22252A] text-white hover:border-[#FF5A00]"
+              title="Mergi la TheoConstruct"
+            >
+              <Building2 className="w-3.5 h-3.5 text-[#FF5A00]" />
+              <span>TheoConstruct →</span>
+            </button>
+
             <a
               href={cfg.phoneHref}
               className="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-chakra font-bold tracking-wider border border-[#2E323B] bg-[#22252A] text-white hover:border-[#FF5A00]"
@@ -1657,6 +1714,15 @@ function resolveRoute() {
 export default function App() {
   const [route, setRoute] = useState(resolveRoute);
 
+  const handleNavigate = (target) => {
+    const nextPath = target === 'piesa' ? '/piesa' : '/';
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
+    setRoute(target);
+    window.scrollTo(0, 0);
+  };
+
   useEffect(() => {
     const syncRoute = () => setRoute(resolveRoute());
     window.addEventListener('popstate', syncRoute);
@@ -1681,7 +1747,11 @@ export default function App() {
         .font-chakra { font-family: 'Chakra Petch', sans-serif; }
         .font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
       `}</style>
-      {route === 'piesa' ? <PiesaSite /> : <ConstructSite />}
+      {route === 'piesa' ? (
+        <PiesaSite onNavigate={handleNavigate} />
+      ) : (
+        <ConstructSite onNavigate={handleNavigate} />
+      )}
     </>
   );
 }
