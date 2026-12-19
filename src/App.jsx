@@ -45,436 +45,62 @@ const BRAND_CONFIG = {
 
 /**
  * ============================================================================
- * LOGO-URI VECTORIALE OFICIALE (SVG)
+ * FUNDALURI FOTOGRAFICE PE SECȚIUNI (Blurate & Estompate)
  * ============================================================================
+ * Poți înlocui oricând link-urile de mai jos cu pozele tale proprii puse în
+ * folderul `public/images/` din proiectul GitHub, de exemplu:
+ *   hero: '/images/coperta.jpg',
+ *   catalogBanner: '/images/polistiren.jpg',
+ *   steps: '/images/adezivi.jpg',
+ *   (sau '/images/mortare.jpg')
  */
-
-// 1. Logo TheoConstruct: Clădire izometrică 3D cu 'T' portocaliu #FF5A00 + #181A1F
-const TheoConstructLogo = ({ size = 'md', darkBg = false, showSubtitle = false }) => {
-  const dimensions = {
-    sm: { icon: 34, text: 'text-xl', sub: 'text-[9px]' },
-    md: { icon: 46, text: 'text-2xl sm:text-3xl', sub: 'text-[10px]' },
-    lg: { icon: 62, text: 'text-3xl sm:text-4xl', sub: 'text-xs' }
-  }[size];
-
-  const darkFill = darkBg ? '#FFFFFF' : '#181A1F';
-  const darkShade = darkBg ? '#CBD5E1' : '#323741';
-
-  return (
-    <div className="inline-flex items-center gap-3.5 select-none">
-      <svg
-        width={dimensions.icon}
-        height={dimensions.icon}
-        viewBox="0 0 120 110"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0"
-        aria-label="TheoConstruct Emblem"
-      >
-        <polygon points="14,50 32,41 32,54 14,62" fill={darkShade} />
-        <polygon points="14,68 32,60 32,73 14,80" fill={darkShade} />
-        <polygon points="14,86 32,79 32,96 14,96" fill={darkShade} />
-        <polygon
-          points="14,32 64,7 64,25 49,33 49,96 35,96 35,40 14,49"
-          fill="#FF5A00"
-        />
-        <polygon points="64,7 94,22 94,38 64,25" fill={darkFill} />
-        <polygon points="54,37 64,32 64,49 54,53" fill={darkShade} />
-        <polygon points="64,32 108,52 108,66 64,49" fill={darkFill} />
-        <polygon points="54,59 64,55 64,72 54,75" fill={darkShade} />
-        <polygon points="64,55 108,71 108,84 64,72" fill={darkFill} />
-        <polygon points="54,81 64,78 64,96 54,96" fill={darkShade} />
-        <polygon points="64,78 108,88 108,96 64,96" fill={darkFill} />
-      </svg>
-
-      <div className="flex flex-col leading-none">
-        <div className={`font-chakra font-bold tracking-tight ${dimensions.text}`}>
-          <span className={darkBg ? 'text-white' : 'text-[#181A1F]'}>Theo</span>
-          <span className="text-[#FF5A00]">Construct</span>
-        </div>
-        {showSubtitle && (
-          <span
-            className={`font-jakarta font-semibold tracking-[0.18em] uppercase mt-1 ${dimensions.sub} ${
-              darkBg ? 'text-zinc-400' : 'text-[#22252A]'
-            }`}
-          >
-            Materiale de Construcții • Izolații
-          </span>
-        )}
-      </div>
-    </div>
-  );
-};
-
-// 2. Logo TheoPiesa: Roată dințată portocalie #FF5A00 + Piston cu bielă la 45°
-const TheoPiesaLogo = ({ size = 'md', darkBg = true, showSubtitle = false }) => {
-  const dimensions = {
-    sm: { icon: 34, text: 'text-xl', sub: 'text-[9px]' },
-    md: { icon: 46, text: 'text-2xl sm:text-3xl', sub: 'text-[10px]' },
-    lg: { icon: 62, text: 'text-3xl sm:text-4xl', sub: 'text-xs' }
-  }[size];
-
-  const strokeColor = '#181A1F';
-  const pistonFill = '#FFFFFF';
-
-  return (
-    <div className="inline-flex items-center gap-3.5 select-none">
-      <svg
-        width={dimensions.icon}
-        height={dimensions.icon}
-        viewBox="0 0 120 120"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0"
-        aria-label="TheoPiesa Emblem"
-      >
-        <path
-          d="M57 12 L67 12 L70 21 C74 22 78 23.5 81.5 25.5 L75 33 C69.5 30 63.5 28.5 57 28.5 C38.5 28.5 23.5 43.5 23.5 62 C23.5 70 26.3 77.3 31 83 L22 90 C18.8 86.2 16.2 82 14.3 77.3 L6 75 L6 63 L14 60 C14.3 55.5 15.5 51.2 17.3 47.2 L12 39 L20 29 L28.5 33 C32 29.8 36 27.1 40.5 25.2 L41 16 L52 13 L56 20.5 L57 12 Z"
-          fill="#FF5A00"
-        />
-        <path
-          d="M96 58 C97.5 77 83.5 94.5 64.5 97.5 L61 90 C76.5 87.5 88 74 87.5 58 L96 58 Z"
-          fill="#FF5A00"
-        />
-        <g transform="translate(62, 60) rotate(42) translate(-62, -60)">
-          <path
-            d="M54 46 L70 46 L73 88 C77 91 79 95.5 79 101 C79 109.8 71.4 116 62 116 C52.6 116 45 109.8 45 101 C45 95.5 47 91 51 88 L54 46 Z"
-            fill={pistonFill}
-            stroke={strokeColor}
-            strokeWidth="5.5"
-            strokeLinejoin="round"
-          />
-          <rect x="59" y="54" width="6" height="28" rx="3" fill="#181A1F" />
-          <circle
-            cx="62"
-            cy="100"
-            r="8.5"
-            fill={darkBg ? '#181A1F' : '#FFFFFF'}
-            stroke="#181A1F"
-            strokeWidth="4.5"
-          />
-          <path
-            d="M39 20 C39 14.5 49 11 62 11 C75 11 85 14.5 85 20 L85 52 C85 54 82 55 79 53 C75 49 69 47 62 47 C55 47 49 49 45 53 C42 55 39 54 39 52 L39 20 Z"
-            fill={pistonFill}
-            stroke={strokeColor}
-            strokeWidth="5.5"
-            strokeLinejoin="round"
-          />
-          <path d="M73 16 L81 19 L81 49 L73 46 Z" fill="#CBD5E1" />
-          <line x1="41" y1="22" x2="83" y2="22" stroke="#181A1F" strokeWidth="4" />
-          <line x1="41" y1="30" x2="83" y2="30" stroke="#181A1F" strokeWidth="3.5" />
-          <circle cx="62" cy="40" r="5" fill="#FFFFFF" stroke="#181A1F" strokeWidth="4" />
-        </g>
-      </svg>
-
-      <div className="flex flex-col leading-none">
-        <div className={`font-chakra font-bold tracking-tight ${dimensions.text}`}>
-          <span className={darkBg ? 'text-white' : 'text-[#181A1F]'}>Theo</span>
-          <span className="text-[#FF5A00]">Piesa</span>
-        </div>
-        {showSubtitle && (
-          <span
-            className={`font-jakarta font-semibold tracking-[0.18em] uppercase mt-1 ${dimensions.sub} ${
-              darkBg ? 'text-zinc-400' : 'text-[#22252A]'
-            }`}
-          >
-            Piese Auto & Accesorii
-          </span>
-        )}
-      </div>
-    </div>
-  );
-};
-
-/**
- * ============================================================================
- * CATALOG STANDARD THEOCONSTRUCT (FĂRĂ OPȚIUNI DE SACI / GREUTĂȚI / GROSIMI)
- * ============================================================================
- */
-const CONSTRUCT_PRODUCTS = [
-  {
-    id: 'eps-50-200',
-    code: 'TC-EPS',
-    category: 'Izolații Termice',
-    name: 'Polistiren Expandat EPS 50–200',
-    shortDesc:
-      'Plăci termoizolante ignifugate pentru interior, fațade, terase și pardoseli cu trafic ușor, mediu sau greu.',
-    diagramType: 'eps'
+const SECTION_BACKGROUNDS = {
+  construct: {
+    // Șantier & arhitectură modernă (poți schimba în '/images/coperta.jpg')
+    hero: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80',
+    // Depozit & materiale de construcții (poți schimba în '/images/polistiren.jpg')
+    catalogBanner: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80',
+    // Fațadă & logistică șantier (poți schimba în '/images/adezivi.jpg' sau '/images/mortare.jpg')
+    steps: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80'
   },
-  {
-    id: 'xps-gofrat',
-    code: 'TC-XPS',
-    category: 'Izolații Termice',
-    name: 'Polistiren Extrudat XPS',
-    shortDesc:
-      'Plăci din polistiren extrudat cu suprafață rugoasă (gofrată) pentru aderență ridicată la socluri, fundații și punți termice.',
-    diagramType: 'xps'
-  },
-  {
-    id: 'vata-bazaltica',
-    code: 'TC-MW',
-    category: 'Izolații Termice',
-    name: 'Vată Minerală Bazaltică',
-    shortDesc:
-      'Plăci rigide din fibre de rocă bazaltică (EN 13162), incombustibile, cu izolare termică și fonică superioară.',
-    diagramType: 'wool'
-  },
-  {
-    id: 'vt-070',
-    code: 'VT 070',
-    category: 'Adezivi',
-    name: 'Adeziv Polistiren Expandat VT 070',
-    shortDesc:
-      'Mortar adeziv pe bază de ciment pentru lipirea și șpăcluirea plăcilor de polistiren expandat la interior și exterior.',
-    diagramType: 'adhesive'
-  },
-  {
-    id: 'vt-080',
-    code: 'VT 080',
-    category: 'Adezivi',
-    name: 'Adeziv Polistiren Expandat / Extrudat VT 080',
-    shortDesc:
-      'Adeziv flexibil pentru lipirea și armarea plăcilor de polistiren expandat și extrudat în sisteme de termoizolație.',
-    diagramType: 'adhesive'
-  },
-  {
-    id: 'vt-090',
-    code: 'VT 090',
-    category: 'Adezivi',
-    name: 'Adeziv Vată Minerală / OSB VT 090',
-    shortDesc:
-      'Mortar adeziv dedicat lipirii și șpăcluirii plăcilor de vată minerală bazaltică și aplicării pe suporturi OSB.',
-    diagramType: 'adhesive'
-  },
-  {
-    id: 'vt-100',
-    code: 'VT 100',
-    category: 'Adezivi',
-    name: 'Adeziv cu Fibre Armare Termoizolații VT 100',
-    shortDesc:
-      'Adeziv gri armat cu microfibre pentru lipirea și șpăcluirea plăcilor de polistiren cu rezistență sporită la fisurare.',
-    diagramType: 'adhesive'
-  },
-  {
-    id: 'vt-110',
-    code: 'VT 110',
-    category: 'Adezivi',
-    name: 'Adeziv Alb cu Fibre Armare VT 110',
-    shortDesc:
-      'Adeziv pe bază de ciment alb armat cu fibre pentru lipire și șpăcluire în sisteme de termoizolații.',
-    diagramType: 'adhesive'
-  },
-  {
-    id: 'vt-122',
-    code: 'VT 122',
-    category: 'Adezivi',
-    name: 'Adeziv Gresie & Faianță Interior VT 122',
-    shortDesc:
-      'Adeziv pe bază de ciment pentru lucrări de faianțare și placări de gresie la interior, conform SR EN 12004.',
-    diagramType: 'tile'
-  },
-  {
-    id: 'vt-124',
-    code: 'VT 124',
-    category: 'Adezivi',
-    name: 'Adeziv Gresie & Faianță Exterior Flexibil VT 124',
-    shortDesc:
-      'Adeziv flexibil pentru placări ceramice la interior și exterior, rezistent la variații de temperatură (SR EN 12004).',
-    diagramType: 'tile'
-  },
-  {
-    id: 'vt-050',
-    code: 'VT 050',
-    category: 'Mortare & Șape',
-    name: 'Șapă de Egalizare Interior / Exterior VT 050',
-    shortDesc:
-      'Mortar uscat pe bază de ciment pentru egalizarea suprafețelor interioare și exterioare, conform SR EN 13813.',
-    diagramType: 'mortar'
-  },
-  {
-    id: 'vt-140',
-    code: 'VT 140',
-    category: 'Mortare & Șape',
-    name: 'Tinci Interior / Exterior VT 140',
-    shortDesc:
-      'Mortar de finisare pe bază de ciment și var pentru netezirea tencuielilor brute la interior și exterior (SR EN 998-1).',
-    diagramType: 'mortar'
-  },
-  {
-    id: 'vt-155',
-    code: 'VT 155',
-    category: 'Mortare & Șape',
-    name: 'Mortar Zidărie BCA / BCU VT 155',
-    shortDesc:
-      'Mortar uscat dedicat zidirii blocurilor de BCA, BCU și YTONG, conform standardului SR EN 998-2.',
-    diagramType: 'masonry'
-  },
-  {
-    id: 'vt-160',
-    code: 'VT 160',
-    category: 'Mortare & Șape',
-    name: 'Mortar Zidărie Cărămidă / Bloc Ceramic VT 160',
-    shortDesc:
-      'Mortar uscat pentru zidirea blocurilor ceramice, cărămizii și blocurilor de beton, conform SR EN 998-2.',
-    diagramType: 'masonry'
-  },
-  {
-    id: 'vt-170',
-    code: 'VT 170',
-    category: 'Mortare & Șape',
-    name: 'Tencuială Manuală / Mecanizată VT 170',
-    shortDesc:
-      'Mortar de tencuire pentru interior și exterior, aplicabil manual sau mecanizat pe beton, cărămidă și BCA (SR EN 998-1).',
-    diagramType: 'mortar'
-  },
-  {
-    id: 'plasa-fibra-160',
-    code: 'TC-PLASA',
-    category: 'Accesorii',
-    name: 'Plasă Fibră de Sticlă 160g',
-    shortDesc:
-      'Plasă de armare alcalino-rezistentă din fibră de sticlă pentru stratul de protecție mecanică al termosistemului.',
-    diagramType: 'accessories'
-  },
-  {
-    id: 'dibluri-profil-colt',
-    code: 'TC-ACC',
-    category: 'Accesorii',
-    name: 'Dibluri & Profil Colț cu Plasă',
-    shortDesc:
-      'Dibluri din material plastic pentru fixarea mecanică a termosistemului și profile de colț din aluminiu cu plasă.',
-    diagramType: 'accessories'
+  piesa: {
+    // Service auto modern luminos (poți schimba cu o poză locală din '/images/...')
+    hero: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1600&q=80',
+    // Componente auto de precizie — frânare & suspensie
+    categories: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1600&q=80',
+    // Logistică & piese auto
+    benefits: 'https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=1600&q=80'
   }
-];
-
-/**
- * Ilustrație tehnică SVG tip Blueprint Arhitectural (curată, statică)
- */
-const ProductBlueprintSVG = ({ type, code }) => {
-  return (
-    <svg viewBox="0 0 240 110" className="w-full h-24 select-none block" fill="none">
-      <defs>
-        <pattern id={`grid-${type}-${code}`} width="16" height="16" patternUnits="userSpaceOnUse">
-          <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#E5E7EB" strokeWidth="0.75" />
-        </pattern>
-      </defs>
-      <rect width="240" height="110" fill={`url(#grid-${type}-${code})`} />
-
-      {type === 'eps' && (
-        <g>
-          <polygon points="52,62 124,28 188,54 116,88" fill="#FFFFFF" stroke="#181A1F" strokeWidth="1.8" />
-          <polygon points="52,62 116,88 116,100 52,74" fill="#F1F5F9" stroke="#181A1F" strokeWidth="1.8" />
-          <polygon points="116,88 188,54 188,66 116,100" fill="#E2E8F0" stroke="#181A1F" strokeWidth="1.8" />
-          <line x1="40" y1="62" x2="40" y2="74" stroke="#FF5A00" strokeWidth="2" />
-          <text x="14" y="71" fill="#FF5A00" fontSize="9" fontFamily="monospace" fontWeight="bold">EPS</text>
-        </g>
-      )}
-
-      {type === 'xps' && (
-        <g>
-          <polygon points="50,60 122,28 186,54 114,86" fill="#FFF7ED" stroke="#FF5A00" strokeWidth="1.8" />
-          <polygon points="50,60 114,86 114,98 50,72" fill="#FFEDD5" stroke="#181A1F" strokeWidth="1.6" />
-          <polygon points="114,86 186,54 186,66 114,98" fill="#FED7AA" stroke="#181A1F" strokeWidth="1.6" />
-          <line x1="82" y1="54" x2="148" y2="54" stroke="#FF5A00" strokeWidth="1" strokeDasharray="3 3" />
-          <line x1="94" y1="64" x2="156" y2="64" stroke="#FF5A00" strokeWidth="1" strokeDasharray="3 3" />
-          <text x="14" y="26" fill="#181A1F" fontSize="9" fontFamily="monospace" fontWeight="bold">XPS GOFRAT</text>
-        </g>
-      )}
-
-      {type === 'wool' && (
-        <g>
-          <polygon points="52,58 124,26 188,52 116,84" fill="#E5E7EB" stroke="#181A1F" strokeWidth="1.6" />
-          <polygon points="52,58 116,84 116,92 52,66" fill="#FF5A00" stroke="#181A1F" strokeWidth="1.4" />
-          <polygon points="52,66 116,92 116,102 52,76" fill="#9CA3AF" stroke="#181A1F" strokeWidth="1.6" />
-          <polygon points="116,84 188,52 188,60 116,92" fill="#EA580C" stroke="#181A1F" strokeWidth="1.4" />
-          <polygon points="116,92 188,60 188,70 116,102" fill="#6B7280" stroke="#181A1F" strokeWidth="1.6" />
-          <text x="14" y="26" fill="#181A1F" fontSize="9" fontFamily="monospace" fontWeight="bold">EN 13162</text>
-        </g>
-      )}
-
-      {type === 'adhesive' && (
-        <g>
-          <rect x="86" y="18" width="68" height="74" fill="#FFFFFF" stroke="#181A1F" strokeWidth="2" />
-          <rect x="86" y="18" width="68" height="14" fill="#181A1F" />
-          <rect x="86" y="54" width="68" height="16" fill="#FF5A00" />
-          <text x="120" y="65" fill="#FFFFFF" fontSize="9" fontFamily="monospace" fontWeight="bold" textAnchor="middle">
-            {code}
-          </text>
-          <line x1="96" y1="80" x2="144" y2="80" stroke="#181A1F" strokeWidth="1.5" />
-        </g>
-      )}
-
-      {type === 'tile' && (
-        <g>
-          <rect x="64" y="22" width="46" height="46" fill="#FFFFFF" stroke="#181A1F" strokeWidth="1.8" />
-          <rect x="116" y="22" width="46" height="46" fill="#F8FAFC" stroke="#181A1F" strokeWidth="1.8" />
-          <rect x="90" y="42" width="46" height="46" fill="#FFF7ED" stroke="#FF5A00" strokeWidth="2" />
-          <text x="113" y="68" fill="#181A1F" fontSize="8.5" fontFamily="monospace" fontWeight="bold" textAnchor="middle">
-            SR EN
-          </text>
-        </g>
-      )}
-
-      {type === 'mortar' && (
-        <g>
-          <rect x="86" y="18" width="68" height="74" fill="#F8FAFC" stroke="#181A1F" strokeWidth="2" />
-          <rect x="86" y="18" width="68" height="16" fill="#FF5A00" />
-          <rect x="86" y="54" width="68" height="16" fill="#181A1F" />
-          <text x="120" y="65" fill="#FFFFFF" fontSize="9" fontFamily="monospace" fontWeight="bold" textAnchor="middle">
-            {code}
-          </text>
-        </g>
-      )}
-
-      {type === 'masonry' && (
-        <g>
-          <polygon points="64,44 122,20 176,42 118,66" fill="#FFFFFF" stroke="#181A1F" strokeWidth="1.8" />
-          <polygon points="64,44 118,66 118,96 64,74" fill="#F8FAFC" stroke="#181A1F" strokeWidth="1.8" />
-          <polygon points="118,66 176,42 176,72 118,96" fill="#E2E8F0" stroke="#181A1F" strokeWidth="1.8" />
-          <polygon points="96,44 122,33 144,42 118,53" fill="none" stroke="#FF5A00" strokeWidth="1.5" />
-        </g>
-      )}
-
-      {type === 'accessories' && (
-        <g>
-          <ellipse cx="80" cy="26" rx="16" ry="7" fill="#FFFFFF" stroke="#181A1F" strokeWidth="1.8" />
-          <path d="M64 26 L64 84 C64 88 96 88 96 84 L96 26" fill="#FFF7ED" stroke="#181A1F" strokeWidth="1.8" />
-          <rect x="96" y="34" width="76" height="48" fill="none" stroke="#FF5A00" strokeWidth="1.8" />
-          {[110, 124, 138, 152, 166].map((x) => (
-            <line key={x} x1={x} y1="34" x2={x} y2="82" stroke="#FF5A00" strokeWidth="1" />
-          ))}
-          {[46, 58, 70].map((y) => (
-            <line key={y} x1="96" y1={y} x2="172" y2={y} stroke="#FF5A00" strokeWidth="1" />
-          ))}
-        </g>
-      )}
-
-      <path d="M8 18 L8 8 L18 8" stroke="#181A1F" strokeWidth="1.2" />
-      <path d="M222 8 L232 8 L232 18" stroke="#181A1F" strokeWidth="1.2" />
-      <path d="M8 92 L8 102 L18 102" stroke="#181A1F" strokeWidth="1.2" />
-      <path d="M222 102 L232 102 L232 92" stroke="#181A1F" strokeWidth="1.2" />
-    </svg>
-  );
 };
 
 /**
- * ============================================================================
- * MODAL / DRAWER SIMPLU CERERE OFERTĂ — THEOCONSTRUCT (Fără animații)
- * ============================================================================
+ * Strat reutilizabil pentru fundal fotografic blurat + gradient curat (ZERO animații)
  */
-const ConstructQuoteDrawer = ({
-  isOpen,
-  onClose,
-  selectedItems,
-  onRemoveItem,
-  onClearItems
-}) => {
-  const [notes, setNotes] = useState('');
-  const [siteLocation, setSiteLocation] = useState('');
-  const [clientName, setClientName] = useState('');
-  const [clientPhone, setClientPhone] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
+const BlurredSectionBg = ({
+  imageUrl,
+  opacityClass = 'opacity-[0.18]',
+  blurClass = 'blur-[3px]',
+  overlayClass = 'bg-gradient-to-r from-white via-white/90 to-white/65',
+  showGrid = false
+}) => (
+  <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div
+      className={`absolute -inset-2 bg-cover bg-center ${blurClass} ${opacityClass}`}
+      style={{ backgroundImage: `url('${imageUrl}')` }}
+    />
+    <div className={`absolute inset-0 ${overlayClass}`} />
+    {showGrid && (
+      <div
+        className="absolute inset-0 opacity-50"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(24,26,31,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(24,26,31,0.05) 1px, transparent 1px)',
+          backgroundSize: '44px 44px'
+        }}
+      />
+    )}
+  </div>
+);
 
   useEffect(() => {
     if (isOpen) {
@@ -714,7 +340,7 @@ const ConstructQuoteDrawer = ({
 
 /**
  * ============================================================================
- * SITE INDEPENDENT 1: THEOCONSTRUCT (`/` și `/construct`)
+ * SITE INDEPENDENT 1: THEOCONSTRUCT (`/` și `/construct`) — TEMĂ LIGHT STRATIFICATĂ
  * ============================================================================
  */
 const ConstructSite = ({ onNavigate }) => {
@@ -723,6 +349,7 @@ const ConstructSite = ({ onNavigate }) => {
   const [quoteItems, setQuoteItems] = useState([]);
 
   const cfg = BRAND_CONFIG.construct;
+  const bgs = SECTION_BACKGROUNDS.construct;
   const categories = ['Toate', 'Izolații Termice', 'Adezivi', 'Mortare & Șape', 'Accesorii'];
 
   const filteredProducts = useMemo(() => {
@@ -752,7 +379,7 @@ const ConstructSite = ({ onNavigate }) => {
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#181A1F] font-jakarta">
       {/* Header propriu TheoConstruct */}
-      <header className="sticky top-0 z-40 w-full bg-white border-b border-[#E5E7EB]">
+      <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E5E7EB]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
           <a href="#top" className="focus:outline-none">
             <TheoConstructLogo size="sm" darkBg={false} />
@@ -762,7 +389,7 @@ const ConstructSite = ({ onNavigate }) => {
             <button
               type="button"
               onClick={() => onNavigate('piesa')}
-              className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2.5 text-xs font-chakra font-bold uppercase tracking-wider border border-[#E5E7EB] bg-[#F8F9FA] text-[#181A1F] hover:border-[#181A1F]"
+              className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2.5 text-xs font-chakra font-bold uppercase tracking-wider border border-[#E5E7EB] bg-[#F4F5F7] text-[#181A1F] hover:border-[#181A1F]"
               title="Mergi la TheoPiesa"
             >
               <Wrench className="w-3.5 h-3.5 text-[#FF5A00]" />
@@ -785,7 +412,7 @@ const ConstructSite = ({ onNavigate }) => {
 
             <a
               href={cfg.phoneHref}
-              className="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-chakra font-bold tracking-wider border border-[#E5E7EB] bg-[#F8F9FA] text-[#181A1F] hover:border-[#181A1F]"
+              className="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-chakra font-bold tracking-wider border border-[#E5E7EB] bg-[#F4F5F7] text-[#181A1F] hover:border-[#181A1F]"
             >
               <Phone className="w-3.5 h-3.5 text-[#FF5A00]" />
               {cfg.phoneDisplay}
@@ -805,20 +432,19 @@ const ConstructSite = ({ onNavigate }) => {
       </header>
 
       <main id="top" className="flex-1">
-        {/* Hero Section */}
-        <section className="relative border-b border-[#E5E7EB] overflow-hidden">
-          <div
-            className="absolute inset-0 pointer-events-none opacity-60"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, #F1F5F9 1px, transparent 1px), linear-gradient(to bottom, #F1F5F9 1px, transparent 1px)',
-              backgroundSize: '44px 44px'
-            }}
+        {/* 1. HERO SECTION — Fundal șantier blurat ce se pierde în alb */}
+        <section className="relative border-b border-[#E5E7EB] overflow-hidden bg-white">
+          <BlurredSectionBg
+            imageUrl={bgs.hero}
+            opacityClass="opacity-[0.22]"
+            blurClass="blur-[3px]"
+            overlayClass="bg-gradient-to-r from-white via-white/90 to-white/55"
+            showGrid={true}
           />
 
           <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-8">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#F8F9FA] border border-[#E5E7EB] font-mono text-xs text-[#181A1F] mb-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/90 backdrop-blur-sm border border-[#E5E7EB] font-mono text-xs text-[#181A1F] mb-6">
                 <span className="w-2 h-2 bg-[#FF5A00]" />
                 TERMOIZOLAȚII • ADEZIVI • MORTARE USCATE • ACCESORII
               </div>
@@ -828,7 +454,7 @@ const ConstructSite = ({ onNavigate }) => {
                 <span className="text-[#FF5A00]">proiecte durabile.</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-zinc-600 max-w-2xl leading-relaxed mb-8">
+              <p className="text-base sm:text-lg text-zinc-700 max-w-2xl leading-relaxed mb-8">
                 Ofertare directă pe bază de listă sau proiect, produse certificate conform standardelor
                 europene și livrare organizată direct la adresa șantierului.
               </p>
@@ -839,7 +465,7 @@ const ConstructSite = ({ onNavigate }) => {
                   onClick={() => setQuoteDrawerOpen(true)}
                   className="px-7 py-4 bg-[#FF5A00] hover:bg-[#181A1F] text-white font-chakra font-bold uppercase tracking-wider text-sm inline-flex items-center gap-3"
                 >
-                  <span>Cere o ofertă personalizată</span>
+                  <span>Cere ofertă</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
@@ -847,7 +473,7 @@ const ConstructSite = ({ onNavigate }) => {
                   href={whatsappGeneralUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-4 bg-white border border-[#181A1F] hover:bg-[#F8F9FA] text-[#181A1F] font-chakra font-bold uppercase tracking-wider text-sm inline-flex items-center gap-2.5"
+                  className="px-6 py-4 bg-white/90 backdrop-blur-sm border border-[#181A1F] hover:bg-[#F4F5F7] text-[#181A1F] font-chakra font-bold uppercase tracking-wider text-sm inline-flex items-center gap-2.5"
                 >
                   <MessageSquare className="w-4 h-4 text-[#FF5A00]" />
                   <span>Scrie pe WhatsApp</span>
@@ -856,14 +482,14 @@ const ConstructSite = ({ onNavigate }) => {
             </div>
 
             <div className="lg:col-span-4">
-              <div className="border-2 border-[#181A1F] bg-white p-6 sm:p-8 relative">
+              <div className="border-2 border-[#181A1F] bg-white/90 backdrop-blur-md p-6 sm:p-8 relative shadow-sm">
                 <div className="absolute -top-3 right-6 bg-[#FF5A00] text-white font-mono text-[10px] px-2.5 py-0.5 uppercase tracking-widest">
                   OFERTARE DIRECTĂ
                 </div>
                 <div className="mb-6 pb-6 border-b border-[#E5E7EB]">
                   <TheoConstructLogo size="md" darkBg={false} showSubtitle={true} />
                 </div>
-                <ul className="space-y-3.5 text-sm">
+                <ul className="space-y-3.5 text-sm text-[#181A1F]">
                   <li className="flex items-start gap-3">
                     <Check className="w-4 h-4 text-[#FF5A00] shrink-0 mt-0.5" />
                     <span>Gamă completă de polistiren EPS, XPS gofrat și vată bazaltică</span>
@@ -882,106 +508,125 @@ const ConstructSite = ({ onNavigate }) => {
           </div>
         </section>
 
-        {/* Catalog Produse Standard (Fără prețuri, fără opțiuni saci/greutăți/grosimi) */}
-        <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-20">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-            <div>
-              <span className="font-mono text-xs tracking-[0.22em] text-[#FF5A00] uppercase block mb-2">
-                GAMĂ PRODUSE STANDARD // THEOCONSTRUCT
-              </span>
-              <h2 className="font-chakra font-bold text-3xl sm:text-4xl tracking-tight text-[#181A1F]">
-                Materiale disponibile la ofertare
-              </h2>
-            </div>
+        {/* 2. CATALOG PRODUSE STANDARD — Bandă header cu fundal depozit/materiale blurat */}
+        <section className="bg-white">
+          <div className="relative border-b border-[#E5E7EB] overflow-hidden bg-[#F4F5F7]">
+            <BlurredSectionBg
+              imageUrl={bgs.catalogBanner}
+              opacityClass="opacity-[0.18]"
+              blurClass="blur-[3px]"
+              overlayClass="bg-gradient-to-r from-[#F4F5F7]/95 via-[#F4F5F7]/85 to-white/75"
+              showGrid={true}
+            />
+            <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 py-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div>
+                <span className="font-mono text-xs tracking-[0.22em] text-[#FF5A00] uppercase block mb-2">
+                  GAMĂ PRODUSE STANDARD // THEOCONSTRUCT
+                </span>
+                <h2 className="font-chakra font-bold text-3xl sm:text-4xl tracking-tight text-[#181A1F]">
+                  Materiale disponibile la ofertare
+                </h2>
+              </div>
 
-            <div className="flex flex-wrap gap-1.5 border border-[#E5E7EB] p-1 bg-[#F8F9FA]">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2 text-xs font-chakra font-bold uppercase tracking-wider ${
-                    activeCategory === cat
-                      ? 'bg-[#181A1F] text-white'
-                      : 'text-zinc-600 hover:text-[#181A1F]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
+              <div className="flex flex-wrap gap-1.5 border border-[#181A1F]/15 p-1 bg-white/90 backdrop-blur-md">
+                {categories.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setActiveCategory(cat)}
+                    className={`px-4 py-2 text-xs font-chakra font-bold uppercase tracking-wider ${
+                      activeCategory === cat
+                        ? 'bg-[#181A1F] text-white'
+                        : 'text-zinc-600 hover:text-[#181A1F]'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#E5E7EB]">
-            {filteredProducts.map((product) => {
-              const isInList = quoteItems.some((item) => item.id === product.id);
-              return (
-                <article
-                  key={product.id}
-                  className="border-r border-b border-[#E5E7EB] bg-white hover:bg-[#F8F9FA] flex flex-col justify-between p-6"
-                >
-                  <div>
-                    <div className="flex items-center justify-between text-[11px] font-mono mb-4">
-                      <span className="text-[#FF5A00] font-bold">{product.code}</span>
-                      <span className="px-2 py-0.5 bg-[#F8F9FA] border border-[#E5E7EB] text-zinc-600">
-                        {product.category}
-                      </span>
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-14">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#E5E7EB]">
+              {filteredProducts.map((product) => {
+                const isInList = quoteItems.some((item) => item.id === product.id);
+                return (
+                  <article
+                    key={product.id}
+                    className="border-r border-b border-[#E5E7EB] bg-white hover:bg-[#F4F5F7] flex flex-col justify-between p-6"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between text-[11px] font-mono mb-4">
+                        <span className="text-[#FF5A00] font-bold">{product.code}</span>
+                        <span className="px-2 py-0.5 bg-[#F4F5F7] border border-[#E5E7EB] text-zinc-600">
+                          {product.category}
+                        </span>
+                      </div>
+
+                      <div className="mb-5 border border-[#E5E7EB] bg-white overflow-hidden">
+                        <ProductBlueprintSVG type={product.diagramType} code={product.code} />
+                      </div>
+
+                      <h3 className="font-chakra font-bold text-lg leading-snug text-[#181A1F] mb-2">
+                        {product.name}
+                      </h3>
+                      <p className="text-xs text-zinc-600 leading-relaxed mb-6">
+                        {product.shortDesc}
+                      </p>
                     </div>
 
-                    <div className="mb-5 border border-[#E5E7EB] bg-white overflow-hidden">
-                      <ProductBlueprintSVG type={product.diagramType} code={product.code} />
+                    <div className="pt-2 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleRequestSingleQuote(product)}
+                        className="flex-1 py-3 px-4 bg-[#181A1F] hover:bg-[#FF5A00] text-white font-chakra font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2"
+                      >
+                        <span>Solicită ofertă</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleToggleProduct(product)}
+                        title={isInList ? 'Adăugat în lista de ofertă' : 'Adaugă în lista de ofertă'}
+                        className={`px-3 py-3 border text-xs font-mono ${
+                          isInList
+                            ? 'border-[#FF5A00] bg-[#FFF7ED] text-[#FF5A00]'
+                            : 'border-[#E5E7EB] hover:border-[#181A1F] text-[#181A1F]'
+                        }`}
+                      >
+                        {isInList ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                      </button>
                     </div>
-
-                    <h3 className="font-chakra font-bold text-lg leading-snug text-[#181A1F] mb-2">
-                      {product.name}
-                    </h3>
-                    <p className="text-xs text-zinc-600 leading-relaxed mb-6">
-                      {product.shortDesc}
-                    </p>
-                  </div>
-
-                  <div className="pt-2 flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handleRequestSingleQuote(product)}
-                      className="flex-1 py-3 px-4 bg-[#181A1F] hover:bg-[#FF5A00] text-white font-chakra font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2"
-                    >
-                      <span>Solicită ofertă</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => handleToggleProduct(product)}
-                      title={isInList ? 'Adăugat în lista de ofertă' : 'Adaugă în lista de ofertă'}
-                      className={`px-3 py-3 border text-xs font-mono ${
-                        isInList
-                          ? 'border-[#FF5A00] bg-[#FFF7ED] text-[#FF5A00]'
-                          : 'border-[#E5E7EB] hover:border-[#181A1F] text-[#181A1F]'
-                      }`}
-                    >
-                      {isInList ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </section>
 
-        {/* Cum lucrăm (3 pași simpli) */}
-        <section className="bg-[#181A1F] text-white border-t border-[#2E323B] py-20">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-8">
+        {/* 3. CUM LUCRĂM — 3 carduri frosted-white peste fundal fațadă & șantier blurat */}
+        <section className="relative border-t border-[#E5E7EB] py-20 overflow-hidden bg-[#F4F5F7]">
+          <BlurredSectionBg
+            imageUrl={bgs.steps}
+            opacityClass="opacity-[0.20]"
+            blurClass="blur-[3px]"
+            overlayClass="bg-gradient-to-b from-white/85 via-[#F4F5F7]/85 to-white/90"
+            showGrid={false}
+          />
+
+          <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8">
             <div className="mb-12">
               <span className="font-mono text-xs tracking-[0.22em] text-[#FF5A00] uppercase block mb-2">
                 FLUX DE LUCRU // SIMPLU ȘI DIRECT
               </span>
-              <h2 className="font-chakra font-bold text-3xl sm:text-4xl">
+              <h2 className="font-chakra font-bold text-3xl sm:text-4xl text-[#181A1F]">
                 Cum lucrăm în 3 pași
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 border border-[#2E323B] divide-y md:divide-y-0 md:divide-x divide-[#2E323B]">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
                 {
                   step: '01',
@@ -999,10 +644,13 @@ const ConstructSite = ({ onNavigate }) => {
                   desc: 'Expediem comanda programat direct la adresa lucrării tale, fără timp pierdut și fără complicații.'
                 }
               ].map((item) => (
-                <div key={item.step} className="p-8 sm:p-10 bg-[#22252A]/40">
+                <div
+                  key={item.step}
+                  className="p-8 sm:p-10 bg-white/92 backdrop-blur-sm border border-[#181A1F]/15 border-t-4 border-t-[#FF5A00]"
+                >
                   <div className="font-chakra font-bold text-4xl text-[#FF5A00] mb-5">{item.step} //</div>
-                  <h3 className="font-chakra font-bold text-xl mb-3 text-white">{item.title}</h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed">{item.desc}</p>
+                  <h3 className="font-chakra font-bold text-xl mb-3 text-[#181A1F]">{item.title}</h3>
+                  <p className="text-sm text-zinc-600 leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -1010,12 +658,12 @@ const ConstructSite = ({ onNavigate }) => {
         </section>
       </main>
 
-      {/* Footer exclusiv TheoConstruct */}
-      <footer className="bg-[#181A1F] text-white border-t border-[#2E323B]">
+      {/* Footer luminos exclusiv TheoConstruct */}
+      <footer className="bg-[#F4F5F7] text-[#181A1F] border-t border-[#E5E7EB]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-6 space-y-4">
-            <TheoConstructLogo size="sm" darkBg={true} showSubtitle={true} />
-            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-md">
+            <TheoConstructLogo size="sm" darkBg={false} showSubtitle={true} />
+            <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed max-w-md">
               Materiale de construcții, sisteme complete de termoizolații, adezivi, mortare uscate și
               accesorii livrate direct la șantier.
             </p>
@@ -1025,19 +673,19 @@ const ConstructSite = ({ onNavigate }) => {
             <span className="font-mono text-xs text-[#FF5A00] uppercase tracking-widest block mb-3">
               CONTACT & OFERTARE THEOCONSTRUCT
             </span>
-            <div className="space-y-2.5 text-sm text-zinc-300">
+            <div className="space-y-2.5 text-sm text-zinc-700">
               <a
                 href={cfg.phoneHref}
-                className="flex items-center gap-2.5 font-chakra font-bold text-lg text-white hover:text-[#FF5A00]"
+                className="flex items-center gap-2.5 font-chakra font-bold text-lg text-[#181A1F] hover:text-[#FF5A00]"
               >
                 <Phone className="w-4 h-4 text-[#FF5A00]" />
                 {cfg.phoneDisplay}
               </a>
-              <div className="flex items-start gap-2.5 text-xs text-zinc-400">
+              <div className="flex items-start gap-2.5 text-xs text-zinc-600">
                 <Clock className="w-4 h-4 text-[#FF5A00] shrink-0 mt-0.5" />
                 <span>{cfg.program}</span>
               </div>
-              <div className="flex items-start gap-2.5 text-xs text-zinc-400">
+              <div className="flex items-start gap-2.5 text-xs text-zinc-600">
                 <MapPin className="w-4 h-4 text-[#FF5A00] shrink-0 mt-0.5" />
                 <span>{cfg.locatie}</span>
               </div>
@@ -1045,7 +693,7 @@ const ConstructSite = ({ onNavigate }) => {
           </div>
         </div>
 
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-5 border-t border-[#2E323B] text-xs text-zinc-500 font-mono">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-5 border-t border-[#E5E7EB] text-xs text-zinc-500 font-mono">
           © {new Date().getFullYear()} THEOCONSTRUCT. TOATE DREPTURILE REZERVATE.
         </div>
       </footer>
@@ -1063,7 +711,7 @@ const ConstructSite = ({ onNavigate }) => {
 
 /**
  * ============================================================================
- * SITE INDEPENDENT 2: THEOPIESA (`/piesa`)
+ * SITE INDEPENDENT 2: THEOPIESA (`/piesa`) — BRIGHT LIGHT AUTOMOTIVE LAB
  * ============================================================================
  */
 const PiesaSite = ({ onNavigate }) => {
@@ -1082,14 +730,15 @@ const PiesaSite = ({ onNavigate }) => {
   const [formSubmitted, setFormSubmitted] = useState(false);
 
   const cfg = BRAND_CONFIG.piesa;
+  const bgs = SECTION_BACKGROUNDS.piesa;
 
   const quickPartChips = [
     'Pachet Revizie',
     'Plăcuțe & Discuri Frână',
     'Kit Distribuție',
-    'Kit Ambreiaj / Volantă',
-    'Amortizoare & Flanșe',
-    'Brațe / Bucșe Suspensie',
+    'Kit Ambreiaj',
+    'Amortizoare',
+    'Brațe / Bucșe',
     'Baterie Auto',
     'Radiator / Termostat'
   ];
@@ -1166,19 +815,19 @@ const PiesaSite = ({ onNavigate }) => {
   const isVinComplete = vin.length === 17;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#181A1F] text-white font-jakarta">
-      {/* Header propriu TheoPiesa */}
-      <header className="sticky top-0 z-40 w-full bg-[#181A1F] border-b border-[#2E323B]">
+    <div className="min-h-screen flex flex-col bg-white text-[#181A1F] font-jakarta">
+      {/* Header luminos propriu TheoPiesa */}
+      <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-[#E5E7EB]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
           <a href="#top" className="focus:outline-none">
-            <TheoPiesaLogo size="sm" darkBg={true} />
+            <TheoPiesaLogo size="sm" darkBg={false} />
           </a>
 
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => onNavigate('construct')}
-              className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2.5 text-xs font-chakra font-bold uppercase tracking-wider border border-[#2E323B] bg-[#22252A] text-white hover:border-[#FF5A00]"
+              className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-2.5 text-xs font-chakra font-bold uppercase tracking-wider border border-[#E5E7EB] bg-[#F4F5F7] text-[#181A1F] hover:border-[#181A1F]"
               title="Mergi la TheoConstruct"
             >
               <Building2 className="w-3.5 h-3.5 text-[#FF5A00]" />
@@ -1187,7 +836,7 @@ const PiesaSite = ({ onNavigate }) => {
 
             <a
               href={cfg.phoneHref}
-              className="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-chakra font-bold tracking-wider border border-[#2E323B] bg-[#22252A] text-white hover:border-[#FF5A00]"
+              className="hidden md:inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-chakra font-bold tracking-wider border border-[#E5E7EB] bg-[#F4F5F7] text-[#181A1F] hover:border-[#181A1F]"
             >
               <Phone className="w-3.5 h-3.5 text-[#FF5A00]" />
               {cfg.phoneDisplay}
@@ -1209,47 +858,46 @@ const PiesaSite = ({ onNavigate }) => {
       </header>
 
       <main id="top" className="flex-1">
-        {/* Hero + Formular Interactiv Identificare VIN */}
-        <section className="relative border-b border-[#2E323B] overflow-hidden">
-          <div
-            className="absolute inset-0 pointer-events-none opacity-45"
-            style={{
-              backgroundImage:
-                'linear-gradient(to right, #252932 1px, transparent 1px), linear-gradient(to bottom, #252932 1px, transparent 1px)',
-              backgroundSize: '40px 40px'
-            }}
+        {/* 1. HERO + CONSOLA INTERACTIVĂ DE IDENTIFICARE VIN (Luminos, cu fundal service blurat) */}
+        <section className="relative border-b border-[#E5E7EB] overflow-hidden bg-white">
+          <BlurredSectionBg
+            imageUrl={bgs.hero}
+            opacityClass="opacity-[0.18]"
+            blurClass="blur-[3px]"
+            overlayClass="bg-gradient-to-b from-white/90 via-white/82 to-[#F4F5F7]/92"
+            showGrid={true}
           />
 
           <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 py-12 sm:py-16 lg:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
               <div className="lg:col-span-8">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#22252A] border border-[#2E323B] font-mono text-xs text-zinc-200 mb-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/90 backdrop-blur-sm border border-[#E5E7EB] font-mono text-xs text-[#181A1F] mb-5">
                   <span className="w-2 h-2 bg-[#FF5A00]" />
                   IDENTIFICARE OEM & AFTERMARKET DUPĂ SERIE ȘASIU (VIN)
                 </div>
-                <h1 className="font-chakra font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight">
+                <h1 className="font-chakra font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-[#181A1F]">
                   Orice piesă auto, identificată exact după{' '}
-                  <span className="text-[#FF5A00]">seria de șasiu (VIN).</span>
+                  <span className="text-[#FF5A00]">seria de șasiu</span>
                 </h1>
               </div>
               <div className="lg:col-span-4 lg:text-right">
-                <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                <p className="text-sm sm:text-base text-zinc-700 leading-relaxed">
                   Lucrăm direct cu stocurile marilor furnizori și verificăm fiecare reper în catalogul
                   original al producătorului pentru compatibilitate 100%.
                 </p>
               </div>
             </div>
 
-            {/* Formular Interactiv */}
-            <div className="border-2 border-[#2E323B] bg-[#22252A]">
-              <div className="px-6 py-4 bg-[#181A1F] border-b border-[#2E323B] flex flex-wrap items-center justify-between gap-4">
+            {/* Consolă Alb Pur Elevată */}
+            <div className="border-2 border-[#181A1F] bg-white/95 backdrop-blur-md shadow-sm">
+              <div className="px-6 py-4 bg-[#F4F5F7] border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <span className="w-2.5 h-2.5 bg-[#FF5A00]" />
-                  <span className="font-mono text-xs tracking-[0.2em] text-white uppercase">
-                    FORMULAR IDENTIFICARE PIESĂ // VERIFICARE VIN
+                  <span className="font-mono text-xs tracking-[0.2em] text-[#181A1F] font-bold uppercase">
+                    CONSOLĂ IDENTIFICARE PIESĂ // VERIFICARE VIN
                   </span>
                 </div>
-                <span className="font-mono text-xs text-[#FF5A00]">RĂSPUNS RAPID</span>
+                <span className="font-mono text-xs font-bold text-[#FF5A00]">RĂSPUNS RAPID</span>
               </div>
 
               {formSubmitted ? (
@@ -1260,14 +908,14 @@ const PiesaSite = ({ onNavigate }) => {
                   <span className="font-mono text-xs text-[#FF5A00] uppercase tracking-widest block mb-2">
                     CERERE PRELUATĂ
                   </span>
-                  <h2 className="font-chakra font-bold text-3xl mb-3">
+                  <h2 className="font-chakra font-bold text-3xl text-[#181A1F] mb-3">
                     Identificăm piesele în catalogul OE
                   </h2>
-                  <p className="text-zinc-400 text-sm sm:text-base mb-6">
+                  <p className="text-zinc-600 text-sm sm:text-base mb-6">
                     Verificăm reperele pentru{' '}
-                    <strong className="text-white">{vin || carDetails || 'mașina ta'}</strong> și revenim cu
+                    <strong className="text-[#181A1F]">{vin || carDetails || 'mașina ta'}</strong> și revenim cu
                     variantele de preț și disponibilitate la{' '}
-                    <strong className="text-white">{clientPhone}</strong>.
+                    <strong className="text-[#181A1F]">{clientPhone}</strong>.
                   </p>
                   <div className="flex flex-col sm:flex-row justify-center gap-3">
                     <button
@@ -1281,7 +929,7 @@ const PiesaSite = ({ onNavigate }) => {
                     <button
                       type="button"
                       onClick={() => setFormSubmitted(false)}
-                      className="px-6 py-4 border border-[#2E323B] hover:border-white text-zinc-300 font-chakra font-bold uppercase tracking-wider text-sm"
+                      className="px-6 py-4 border border-[#181A1F] hover:bg-[#F4F5F7] text-[#181A1F] font-chakra font-bold uppercase tracking-wider text-sm"
                     >
                       Altă cerere
                     </button>
@@ -1290,7 +938,7 @@ const PiesaSite = ({ onNavigate }) => {
               ) : (
                 <form
                   onSubmit={handleSubmit}
-                  className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#2E323B]"
+                  className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E5E7EB]"
                 >
                   {/* Pasul 1: Vehicul & VIN */}
                   <div className="lg:col-span-5 p-6 sm:p-8 space-y-6">
@@ -1301,7 +949,7 @@ const PiesaSite = ({ onNavigate }) => {
                       <button
                         type="button"
                         onClick={() => setShowVinHelp(!showVinHelp)}
-                        className="text-xs font-mono text-zinc-400 hover:text-white inline-flex items-center gap-1 underline"
+                        className="text-xs font-mono text-zinc-600 hover:text-[#181A1F] inline-flex items-center gap-1 underline"
                       >
                         <Info className="w-3.5 h-3.5 text-[#FF5A00]" />
                         Unde găsesc VIN-ul?
@@ -1309,7 +957,7 @@ const PiesaSite = ({ onNavigate }) => {
                     </div>
 
                     {showVinHelp && (
-                      <div className="p-3.5 bg-[#181A1F] border border-[#2E323B] text-xs text-zinc-300 leading-relaxed">
+                      <div className="p-3.5 bg-[#F4F5F7] border border-[#E5E7EB] text-xs text-zinc-700 leading-relaxed">
                         Seria de șasiu (VIN) are <strong>17 caractere</strong> și se găsește în{' '}
                         <strong className="text-[#FF5A00]">Talon la rubrica (E)</strong>, în cartea mașinii sau în
                         colțul stânga-jos al parbrizului.
@@ -1318,15 +966,15 @@ const PiesaSite = ({ onNavigate }) => {
 
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <label className="text-xs font-chakra font-bold uppercase tracking-wider text-zinc-200">
+                        <label className="text-xs font-chakra font-bold uppercase tracking-wider text-[#181A1F]">
                           Serie Șasiu (VIN - 17 caractere)
                         </label>
                         <span
                           className={`font-mono text-xs font-bold px-2 py-0.5 ${
                             isVinComplete
-                              ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-300'
                               : vin.length > 0
-                              ? 'bg-[#FF5A00]/20 text-[#FF5A00]'
+                              ? 'bg-[#FFF7ED] text-[#FF5A00] border border-[#FF5A00]/30'
                               : 'text-zinc-500'
                           }`}
                         >
@@ -1341,29 +989,29 @@ const PiesaSite = ({ onNavigate }) => {
                           disabled={noVinHandy}
                           onChange={handleVinChange}
                           placeholder="EX: WVWZZZ3CZKE012345"
-                          className={`w-full bg-[#181A1F] border px-4 py-3.5 font-mono text-base tracking-[0.14em] uppercase focus:outline-none ${
+                          className={`w-full bg-white border px-4 py-3.5 font-mono text-base tracking-[0.14em] uppercase focus:outline-none ${
                             noVinHandy
-                              ? 'opacity-40 border-[#2E323B] cursor-not-allowed'
+                              ? 'opacity-45 bg-[#F4F5F7] border-[#E5E7EB] cursor-not-allowed'
                               : isVinComplete
-                              ? 'border-emerald-500 text-white'
-                              : 'border-[#2E323B] focus:border-[#FF5A00] text-white'
+                              ? 'border-emerald-600 text-[#181A1F]'
+                              : 'border-[#181A1F]/30 focus:border-[#FF5A00] text-[#181A1F]'
                           }`}
                         />
                         {isVinComplete && !noVinHandy && (
-                          <CheckCircle2 className="w-5 h-5 text-emerald-400 absolute right-3.5 top-1/2 -translate-y-1/2" />
+                          <CheckCircle2 className="w-5 h-5 text-emerald-600 absolute right-3.5 top-1/2 -translate-y-1/2" />
                         )}
                       </div>
 
                       {/* Bară statică de progres */}
-                      <div className="w-full h-1.5 bg-[#181A1F] mt-2 overflow-hidden">
+                      <div className="w-full h-1.5 bg-[#E5E7EB] mt-2 overflow-hidden">
                         <div
-                          className={`h-full ${isVinComplete ? 'bg-emerald-500' : 'bg-[#FF5A00]'}`}
+                          className={`h-full ${isVinComplete ? 'bg-emerald-600' : 'bg-[#FF5A00]'}`}
                           style={{ width: `${noVinHandy ? 100 : vinProgressPercent}%` }}
                         />
                       </div>
 
                       {vinWarning && (
-                        <p className="text-[11px] text-[#FF5A00] mt-2 font-mono">{vinWarning}</p>
+                        <p className="text-[11px] text-[#FF5A00] mt-2 font-mono font-semibold">{vinWarning}</p>
                       )}
                     </div>
 
@@ -1373,8 +1021,8 @@ const PiesaSite = ({ onNavigate }) => {
                         onClick={() => setNoVinHandy(!noVinHandy)}
                         className={`w-full p-3 border text-left text-xs flex items-center justify-between ${
                           noVinHandy
-                            ? 'border-[#FF5A00] bg-[#FF5A00]/10 text-white'
-                            : 'border-[#2E323B] bg-[#181A1F]/60 text-zinc-400 hover:text-white'
+                            ? 'border-[#FF5A00] bg-[#FFF7ED] text-[#181A1F] font-semibold'
+                            : 'border-[#E5E7EB] bg-[#F4F5F7] text-zinc-700 hover:border-[#181A1F]'
                         }`}
                       >
                         <span className="flex items-center gap-2.5">
@@ -1383,7 +1031,7 @@ const PiesaSite = ({ onNavigate }) => {
                         </span>
                         <span
                           className={`w-4 h-4 border flex items-center justify-center shrink-0 ${
-                            noVinHandy ? 'border-[#FF5A00] bg-[#FF5A00] text-white' : 'border-zinc-600'
+                            noVinHandy ? 'border-[#FF5A00] bg-[#FF5A00] text-white' : 'border-zinc-400 bg-white'
                           }`}
                         >
                           {noVinHandy && <Check className="w-3 h-3" />}
@@ -1392,7 +1040,7 @@ const PiesaSite = ({ onNavigate }) => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-chakra font-bold uppercase tracking-wider text-zinc-200 mb-2">
+                      <label className="block text-xs font-chakra font-bold uppercase tracking-wider text-[#181A1F] mb-2">
                         Marcă / Model / An / Motorizare
                       </label>
                       <input
@@ -1400,7 +1048,7 @@ const PiesaSite = ({ onNavigate }) => {
                         value={carDetails}
                         onChange={(e) => setCarDetails(e.target.value)}
                         placeholder="Ex: VW Passat B8 • 2019 • 2.0 TDI 150 CP"
-                        className="w-full bg-[#181A1F] border border-[#2E323B] focus:border-[#FF5A00] px-4 py-3 text-sm text-white focus:outline-none"
+                        className="w-full bg-white border border-[#181A1F]/30 focus:border-[#FF5A00] px-4 py-3 text-sm text-[#181A1F] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -1412,7 +1060,7 @@ const PiesaSite = ({ onNavigate }) => {
                     </span>
 
                     <div>
-                      <span className="text-[11px] font-mono text-zinc-400 block mb-2">
+                      <span className="text-[11px] font-mono text-zinc-500 block mb-2">
                         SELECȚIE RAPIDĂ (1-CLICK):
                       </span>
                       <div className="flex flex-wrap gap-1.5">
@@ -1421,7 +1069,7 @@ const PiesaSite = ({ onNavigate }) => {
                             key={chip}
                             type="button"
                             onClick={() => handleAddQuickChip(chip)}
-                            className="px-2.5 py-1.5 bg-[#181A1F] border border-[#2E323B] hover:border-[#FF5A00] text-[11px] text-zinc-300 hover:text-white"
+                            className="px-2.5 py-1.5 bg-[#F4F5F7] border border-[#E5E7EB] hover:border-[#FF5A00] text-[11px] font-medium text-[#181A1F]"
                           >
                             + {chip}
                           </button>
@@ -1430,7 +1078,7 @@ const PiesaSite = ({ onNavigate }) => {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-chakra font-bold uppercase tracking-wider text-zinc-200 mb-2">
+                      <label className="block text-xs font-chakra font-bold uppercase tracking-wider text-[#181A1F] mb-2">
                         Descrie piesele necesare *
                       </label>
                       <textarea
@@ -1438,18 +1086,18 @@ const PiesaSite = ({ onNavigate }) => {
                         value={partsRequested}
                         onChange={(e) => setPartsRequested(e.target.value)}
                         placeholder="Ex: Kit distribuție, plăcuțe frână față, filtre revizie..."
-                        className="w-full bg-[#181A1F] border border-[#2E323B] focus:border-[#FF5A00] px-4 py-3 text-sm text-white focus:outline-none"
+                        className="w-full bg-white border border-[#181A1F]/30 focus:border-[#FF5A00] px-4 py-3 text-sm text-[#181A1F] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-chakra font-bold uppercase tracking-wider text-zinc-200 mb-2">
+                      <label className="block text-xs font-chakra font-bold uppercase tracking-wider text-[#181A1F] mb-2">
                         Preferință Ofertare
                       </label>
                       <div className="grid grid-cols-2 gap-2">
                         {[
                           'Optim Calitate/Preț',
-                          'Original OE / Premium',
+                          'Premium / Original OE',
                           '2-3 Variante Comparativ',
                           'Variantă Economică'
                         ].map((tier) => (
@@ -1459,8 +1107,8 @@ const PiesaSite = ({ onNavigate }) => {
                             onClick={() => setQualityTier(tier)}
                             className={`px-3 py-2 text-left text-xs font-semibold border ${
                               qualityTier === tier
-                                ? 'border-[#FF5A00] bg-[#FF5A00]/15 text-white'
-                                : 'border-[#2E323B] bg-[#181A1F] text-zinc-400 hover:text-white'
+                                ? 'border-[#FF5A00] bg-[#FFF7ED] text-[#181A1F]'
+                                : 'border-[#E5E7EB] bg-[#F4F5F7] text-zinc-600 hover:text-[#181A1F]'
                             }`}
                           >
                             {tier}
@@ -1471,14 +1119,14 @@ const PiesaSite = ({ onNavigate }) => {
                   </div>
 
                   {/* Pasul 3: Contact */}
-                  <div className="lg:col-span-3 p-6 sm:p-8 bg-[#181A1F]/60 flex flex-col justify-between space-y-6">
+                  <div className="lg:col-span-3 p-6 sm:p-8 bg-[#F4F5F7]/70 flex flex-col justify-between space-y-6">
                     <div className="space-y-5">
                       <span className="font-chakra font-bold text-sm uppercase tracking-wider text-[#FF5A00] block">
                         PASUL 03 // CONTACT
                       </span>
 
                       <div>
-                        <label className="block text-xs font-chakra font-bold uppercase tracking-wider text-zinc-200 mb-1.5">
+                        <label className="block text-xs font-chakra font-bold uppercase tracking-wider text-[#181A1F] mb-1.5">
                           Nume
                         </label>
                         <input
@@ -1486,12 +1134,12 @@ const PiesaSite = ({ onNavigate }) => {
                           value={clientName}
                           onChange={(e) => setClientName(e.target.value)}
                           placeholder="Numele tău"
-                          className="w-full bg-[#181A1F] border border-[#2E323B] focus:border-[#FF5A00] px-3.5 py-3 text-sm text-white focus:outline-none"
+                          className="w-full bg-white border border-[#181A1F]/30 focus:border-[#FF5A00] px-3.5 py-3 text-sm text-[#181A1F] focus:outline-none"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-chakra font-bold uppercase tracking-wider text-zinc-200 mb-1.5">
+                        <label className="block text-xs font-chakra font-bold uppercase tracking-wider text-[#181A1F] mb-1.5">
                           Telefon *
                         </label>
                         <input
@@ -1500,12 +1148,12 @@ const PiesaSite = ({ onNavigate }) => {
                           value={clientPhone}
                           onChange={(e) => setClientPhone(e.target.value)}
                           placeholder="07XX XXX XXX"
-                          className="w-full bg-[#181A1F] border border-[#2E323B] focus:border-[#FF5A00] px-3.5 py-3 text-sm text-white focus:outline-none"
+                          className="w-full bg-white border border-[#181A1F]/30 focus:border-[#FF5A00] px-3.5 py-3 text-sm text-[#181A1F] focus:outline-none"
                         />
                       </div>
 
                       {formError && (
-                        <div className="p-3 bg-[#FF5A00]/15 border-l-4 border-[#FF5A00] text-xs text-zinc-200">
+                        <div className="p-3 bg-red-50 border-l-4 border-[#FF5A00] text-xs text-red-900">
                           {formError}
                         </div>
                       )}
@@ -1514,7 +1162,7 @@ const PiesaSite = ({ onNavigate }) => {
                     <div className="space-y-3">
                       <button
                         type="submit"
-                        className="w-full py-4 px-5 bg-[#FF5A00] hover:bg-[#e04f00] text-white font-chakra font-bold uppercase tracking-wider text-sm flex items-center justify-center gap-2"
+                        className="w-full py-4 px-5 bg-[#FF5A00] hover:bg-[#181A1F] text-white font-chakra font-bold uppercase tracking-wider text-sm flex items-center justify-center gap-2"
                       >
                         <span>Trimite cererea</span>
                         <ArrowRight className="w-4 h-4" />
@@ -1523,7 +1171,7 @@ const PiesaSite = ({ onNavigate }) => {
                       <button
                         type="button"
                         onClick={handleOpenWhatsApp}
-                        className="w-full py-3.5 px-5 bg-[#22252A] border border-[#2E323B] hover:border-[#FF5A00] text-white font-chakra font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2"
+                        className="w-full py-3.5 px-5 bg-white border-2 border-[#181A1F] hover:border-[#FF5A00] hover:text-[#FF5A00] text-[#181A1F] font-chakra font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2"
                       >
                         <MessageSquare className="w-4 h-4 text-[#FF5A00]" />
                         <span>Trimite direct pe WhatsApp</span>
@@ -1536,130 +1184,153 @@ const PiesaSite = ({ onNavigate }) => {
           </div>
         </section>
 
-        {/* Ce acoperim (6 categorii informative) */}
-        <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-20 border-b border-[#2E323B]">
-          <div className="mb-12">
-            <span className="font-mono text-xs tracking-[0.22em] text-[#FF5A00] uppercase block mb-2">
-              ACOPERIRE MULTI-MARCĂ // TURISME & UTILITARE
-            </span>
-            <h2 className="font-chakra font-bold text-3xl sm:text-4xl text-white">
-              Ce acoperim prin rețeaua de furnizori
-            </h2>
-          </div>
+        {/* 2. CE ACOPERIM — 6 carduri albe peste fundal piese auto blurat */}
+        <section className="relative border-b border-[#E5E7EB] py-20 overflow-hidden bg-[#F4F5F7]">
+          <BlurredSectionBg
+            imageUrl={bgs.categories}
+            opacityClass="opacity-[0.18]"
+            blurClass="blur-[3px]"
+            overlayClass="bg-[#F4F5F7]/88"
+            showGrid={false}
+          />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#2E323B]">
-            {[
-              {
-                idx: '01',
-                title: 'Frânare',
-                brands: 'ATE • Brembo • Textar • TRW • Zimmermann',
-                desc: 'Plăcuțe și discuri de frână identificate după codul PR, etriere, senzori și lichid de frână.'
-              },
-              {
-                idx: '02',
-                title: 'Distribuție & Motor',
-                brands: 'Continental • INA • Gates • LuK • Sachs',
-                desc: 'Kituri complete de distribuție curea/lanț, pompe de apă, kituri de ambreiaj și volante.'
-              },
-              {
-                idx: '03',
-                title: 'Suspensie & Direcție',
-                brands: 'Lemförder • Bilstein • Sachs • KYB • Meyle',
-                desc: 'Amortizoare, arcuri, flanșe, brațe oscilante, pivoți, capete de bară și bielete antiruliu.'
-              },
-              {
-                idx: '04',
-                title: 'Filtre & Uleiuri',
-                brands: 'Mann-Filter • Mahle • Hengst • Motul • Castrol • OE',
-                desc: 'Pachete complete de revizie cu filtre și uleiuri conform normei exacte a producătorului.'
-              },
-              {
-                idx: '05',
-                title: 'Caroserie & Iluminat',
-                brands: 'Hella • Valeo • Marelli • Prasco • OE',
-                desc: 'Bare, aripi, capote, grile, faruri LED/Xenon/Halogen, stopuri, oglinzi și scuturi motor.'
-              },
-              {
-                idx: '06',
-                title: 'Baterii & Electrice',
-                brands: 'Varta • Bosch • Banner • Nissens • Valeo',
-                desc: 'Acumulatori AGM/EFB, alternatoare, electromotoare, senzori, bujii, radiatoare și AC.'
-              }
-            ].map((cat) => (
-              <div
-                key={cat.idx}
-                className="border-r border-b border-[#2E323B] bg-[#22252A]/50 hover:bg-[#22252A] p-8 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <span className="font-mono text-xs text-[#FF5A00] font-bold">{cat.idx} // SISTEM</span>
-                    <Wrench className="w-4 h-4 text-zinc-500" />
-                  </div>
-                  <h3 className="font-chakra font-bold text-xl text-white mb-2.5">{cat.title}</h3>
-                  <p className="text-sm text-zinc-400 leading-relaxed mb-6">{cat.desc}</p>
-                </div>
-                <div className="pt-4 border-t border-[#2E323B] font-mono text-[11px] text-zinc-300">
-                  {cat.brands}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* De ce să comanzi prin noi */}
-        <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5">
-              <div className="mb-6">
-                <TheoPiesaLogo size="md" darkBg={true} showSubtitle={true} />
-              </div>
-              <h2 className="font-chakra font-bold text-3xl sm:text-4xl text-white mb-4">
-                De ce să comanzi prin TheoPiesa
+          <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8">
+            <div className="mb-12">
+              <span className="font-mono text-xs tracking-[0.22em] text-[#FF5A00] uppercase block mb-2">
+                ACOPERIRE MULTI-MARCĂ // TURISME & UTILITARE
+              </span>
+              <h2 className="font-chakra font-bold text-3xl sm:text-4xl text-[#181A1F]">
+                Ce acoperim prin rețeaua de furnizori
               </h2>
-              <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
-                Eliminăm riscul de a comanda o piesă incompatibilă. Fiecare comandă este verificată
-                100% după seria de șasiu (VIN) în catalogul original înainte de expediere.
-              </p>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {[
                 {
-                  title: 'Verificare 100% după VIN',
-                  desc: 'Decodăm echiparea exactă din fabrică a mașinii tale înainte de a lansa comanda.'
+                  idx: '01',
+                  title: 'Sisteme de Frânare',
+                  brands: 'ATE • Brembo • Textar • TRW • Zimmermann',
+                  desc: 'Plăcuțe și discuri de frână identificate după codul PR, etriere, senzori și lichid de frână.'
                 },
                 {
-                  title: 'Stocuri Multiple Simultan',
-                  desc: 'Verificăm disponibilitatea la mai mulți importatori pentru cel mai rapid termen de livrare.'
+                  idx: '02',
+                  title: 'Distribuție, Motor & Transmisie',
+                  brands: 'Continental • INA • Gates • LuK • Sachs',
+                  desc: 'Kituri complete de distribuție curea/lanț, pompe de apă, kituri de ambreiaj și volante.'
                 },
                 {
-                  title: 'Variante Clare de Buget',
-                  desc: 'Îți prezentăm transparent opțiunile Original (OE), Premium și Optim calitate/preț.'
+                  idx: '03',
+                  title: 'Suspensie & Direcție',
+                  brands: 'Lemförder • Bilstein • Sachs • KYB • Meyle',
+                  desc: 'Amortizoare, arcuri, flanșe, brațe oscilante, pivoți, capete de bară și bielete antiruliu.'
                 },
                 {
-                  title: 'Suport Rapid & Flote B2B',
-                  desc: 'Facturare rapidă pentru persoane juridice, flote și service-uri, cu contact direct.'
+                  idx: '04',
+                  title: 'Filtre & Uleiuri OE',
+                  brands: 'Mann-Filter • Mahle • Hengst • Motul • Castrol • OE',
+                  desc: 'Pachete complete de revizie cu filtre și uleiuri conform normei exacte a producătorului.'
+                },
+                {
+                  idx: '05',
+                  title: 'Elemente Caroserie & Iluminat',
+                  brands: 'Hella • Valeo • Marelli • Prasco • OE',
+                  desc: 'Bare, aripi, capote, grile, faruri LED/Xenon/Halogen, stopuri, oglinzi și scuturi motor.'
+                },
+                {
+                  idx: '06',
+                  title: 'Baterii, Răcire & Electrice',
+                  brands: 'Varta • Bosch • Banner • Nissens • Valeo',
+                  desc: 'Acumulatori AGM/EFB, alternatoare, electromotoare, senzori, bujii, radiatoare și AC.'
                 }
-              ].map((benefit, i) => (
-                <div key={i} className="border border-[#2E323B] bg-[#22252A] p-6">
-                  <div className="w-8 h-8 bg-[#FF5A00]/15 border border-[#FF5A00]/40 text-[#FF5A00] font-mono text-xs font-bold flex items-center justify-center mb-4">
-                    0{i + 1}
+              ].map((cat) => (
+                <div
+                  key={cat.idx}
+                  className="border border-[#181A1F]/15 bg-white/92 backdrop-blur-sm p-8 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <span className="font-mono text-xs text-[#FF5A00] font-bold">{cat.idx} // SISTEM</span>
+                      <Wrench className="w-4 h-4 text-zinc-400" />
+                    </div>
+                    <h3 className="font-chakra font-bold text-xl text-[#181A1F] mb-2.5">{cat.title}</h3>
+                    <p className="text-sm text-zinc-600 leading-relaxed mb-6">{cat.desc}</p>
                   </div>
-                  <h3 className="font-chakra font-bold text-lg text-white mb-2">{benefit.title}</h3>
-                  <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">{benefit.desc}</p>
+                  <div className="pt-4 border-t border-[#E5E7EB] font-mono text-[11px] text-[#181A1F] font-semibold">
+                    {cat.brands}
+                  </div>
                 </div>
               ))}
             </div>
           </div>
         </section>
+
+        {/* 3. DE CE SĂ COMANZI PRIN NOI — Alb curat cu textură logistică blurată în fundal */}
+        <section className="relative py-20 overflow-hidden bg-white">
+          <BlurredSectionBg
+            imageUrl={bgs.benefits}
+            opacityClass="opacity-[0.14]"
+            blurClass="blur-[4px]"
+            overlayClass="bg-gradient-to-r from-white via-white/92 to-white/80"
+            showGrid={true}
+          />
+
+          <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-5">
+                <div className="mb-6">
+                  <TheoPiesaLogo size="md" darkBg={false} showSubtitle={true} />
+                </div>
+                <h2 className="font-chakra font-bold text-3xl sm:text-4xl text-[#181A1F] mb-4">
+                  De ce să comanzi prin TheoPiesa
+                </h2>
+                <p className="text-zinc-600 text-sm sm:text-base leading-relaxed">
+                  Eliminăm riscul de a comanda o piesă incompatibilă. Fiecare comandă este verificată
+                  100% după seria de șasiu (VIN) în catalogul original înainte de expediere.
+                </p>
+              </div>
+
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  {
+                    title: 'Verificare 100% după VIN',
+                    desc: 'Decodăm echiparea exactă din fabrică a mașinii tale înainte de a lansa comanda.'
+                  },
+                  {
+                    title: 'Stocuri Multiple Simultan',
+                    desc: 'Verificăm disponibilitatea la mai mulți importatori pentru cel mai rapid termen de livrare.'
+                  },
+                  {
+                    title: '2–3 Variante Clare de Buget',
+                    desc: 'Îți prezentăm transparent opțiunile Original (OE), Premium și Optim calitate/preț.'
+                  },
+                  {
+                    title: 'Suport Rapid & Flote B2B',
+                    desc: 'Facturare rapidă pentru persoane juridice, flote și service-uri, cu contact direct.'
+                  }
+                ].map((benefit, i) => (
+                  <div
+                    key={i}
+                    className="border border-[#181A1F]/15 bg-white/90 backdrop-blur-md p-6"
+                  >
+                    <div className="w-8 h-8 bg-[#FFF7ED] border border-[#FF5A00]/40 text-[#FF5A00] font-mono text-xs font-bold flex items-center justify-center mb-4">
+                      0{i + 1}
+                    </div>
+                    <h3 className="font-chakra font-bold text-lg text-[#181A1F] mb-2">{benefit.title}</h3>
+                    <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">{benefit.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
-      {/* Footer exclusiv TheoPiesa */}
-      <footer className="bg-[#181A1F] text-white border-t border-[#2E323B]">
+      {/* Footer luminos exclusiv TheoPiesa */}
+      <footer className="bg-[#F4F5F7] text-[#181A1F] border-t border-[#E5E7EB]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
           <div className="md:col-span-6 space-y-4">
-            <TheoPiesaLogo size="sm" darkBg={true} showSubtitle={true} />
-            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed max-w-md">
+            <TheoPiesaLogo size="sm" darkBg={false} showSubtitle={true} />
+            <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed max-w-md">
               Piese auto OEM și Aftermarket identificate exact după seria de șasiu (VIN), pentru
               turisme, utilitare și flote.
             </p>
@@ -1669,19 +1340,19 @@ const PiesaSite = ({ onNavigate }) => {
             <span className="font-mono text-xs text-[#FF5A00] uppercase tracking-widest block mb-3">
               CONTACT & OFERTARE THEOPIESA
             </span>
-            <div className="space-y-2.5 text-sm text-zinc-300">
+            <div className="space-y-2.5 text-sm text-zinc-700">
               <a
                 href={cfg.phoneHref}
-                className="flex items-center gap-2.5 font-chakra font-bold text-lg text-white hover:text-[#FF5A00]"
+                className="flex items-center gap-2.5 font-chakra font-bold text-lg text-[#181A1F] hover:text-[#FF5A00]"
               >
                 <Phone className="w-4 h-4 text-[#FF5A00]" />
                 {cfg.phoneDisplay}
               </a>
-              <div className="flex items-start gap-2.5 text-xs text-zinc-400">
+              <div className="flex items-start gap-2.5 text-xs text-zinc-600">
                 <Clock className="w-4 h-4 text-[#FF5A00] shrink-0 mt-0.5" />
                 <span>{cfg.program}</span>
               </div>
-              <div className="flex items-start gap-2.5 text-xs text-zinc-400">
+              <div className="flex items-start gap-2.5 text-xs text-zinc-600">
                 <MapPin className="w-4 h-4 text-[#FF5A00] shrink-0 mt-0.5" />
                 <span>{cfg.locatie}</span>
               </div>
@@ -1689,7 +1360,7 @@ const PiesaSite = ({ onNavigate }) => {
           </div>
         </div>
 
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-5 border-t border-[#2E323B] text-xs text-zinc-500 font-mono">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-5 border-t border-[#E5E7EB] text-xs text-zinc-500 font-mono">
           © {new Date().getFullYear()} THEOPIESA. TOATE DREPTURILE REZERVATE.
         </div>
       </footer>
